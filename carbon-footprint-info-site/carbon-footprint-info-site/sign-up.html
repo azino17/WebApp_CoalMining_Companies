@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="description" content="Carbon Sathi - Register your coal mining company for carbon footprint tracking and neutrality solutions">
+        <meta name="author" content="Carbon Sathi">
+
+        <title>Carbon Sathi - Registration</title>
+
+        <!-- CSS FILES -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/bootstrap-icons.css" rel="stylesheet">
+        <link rel="stylesheet" href="css/slick.css"/>
+        <link href="css/tooplate-little-fashion.css" rel="stylesheet">
+
+        <style>
+            .registration-section {
+                padding: 80px 0;
+                background-color: #f8f9fa;
+            }
+            
+            .form-label {
+                font-weight: 500;
+            }
+            
+            .form-control:focus {
+                border-color: #099aac;
+                box-shadow: 0 0 0 0.25rem rgba(9, 154, 172, 0.25);
+            }
+            
+            .registration-box {
+                background-color: #ffffff;
+                border-radius: 10px;
+                padding: 40px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .form-section-title {
+                border-bottom: 1px solid #dee2e6;
+                padding-bottom: 15px;
+                margin-bottom: 30px;
+                color: #099aac;
+            }
+            
+            .registration-header {
+                background-image: url('images/slideshow/1.jpg');
+                background-size: cover;
+                background-position: center;
+                height: 250px;
+                position: relative;
+                border-radius: 10px 10px 0 0;
+                margin-bottom: 20px;
+            }
+            
+            .registration-header-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                border-radius: 10px 10px 0 0;
+            }
+            
+            .govt-logo {
+                max-width: 80px;
+                margin-bottom: 15px;
+            }
+            
+            .govt-badge {
+                background-color: rgba(255, 255, 255, 0.9);
+                color: #333;
+                padding: 8px 15px;
+                border-radius: 5px;
+                font-size: 14px;
+                display: inline-flex;
+                align-items: center;
+                margin-top: 15px;
+            }
+            
+            .govt-badge i {
+                margin-right: 8px;
+                color: #099aac;
+            }
+            
+            .required-field::after {
+                content: "*";
+                color: #dc3545;
+                margin-left: 4px;
+            }
+            
+            .btn-register {
+                background-color: #099aac;
+                color: white;
+                padding: 12px 25px;
+                border: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+            
+            .btn-register:hover {
+                background-color: #077a89;
+                transform: translateY(-2px);
+            }
+            
+            .info-icon {
+                color: #6c757d;
+                cursor: pointer;
+                margin-left: 5px;
+            }
+            
+            .file-upload-container {
+                border: 2px dashed #ddd;
+                padding: 20px;
+                text-align: center;
+                border-radius: 5px;
+                cursor: pointer;
+                margin-bottom: 15px;
+            }
+            
+            .file-upload-container:hover {
+                border-color: #099aac;
+            }
+            
+            .terms-checkbox {
+                margin-top: 20px;
+            }
+            
+            .verification-notice {
+                background-color: #e9f7f8;
+                border-left: 4px solid #099aac;
+                padding: 15px;
+                margin-top: 30px;
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    
+    <body>
+
+        <section class="preloader">
+            <div class="spinner">
+                <span class="sk-inner-circle"></span>
+            </div>
+        </section>
+    
+        <main>
+            <!-- NAVBAR -->
+            <nav class="navbar navbar-expand-lg">
+                <div class="container">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <a class="navbar-brand" href="index.html">
+                        <strong><span>Carbon</span> Sathi</strong>
+                    </a>
+
+                    <div class="d-lg-none">
+                        <a href="sign-in.html" class="bi-person custom-icon me-3"></a>
+                    </div>
+
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav mx-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Home</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="about.html">About</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="products.html">Services</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="faq.html">Statistics</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="contact.html">Contact</a>
+                            </li>
+                        </ul>
+
+                        <div class="d-none d-lg-block">
+                            <a href="sign-in.html" class="bi-person custom-icon me-3"></a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- REGISTRATION SECTION -->
+            <section class="registration-section">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-10">
+                            
+                            <div class="registration-header">
+                                <div class="registration-header-overlay">
+                                    <h2 class="text-white mb-3">Coal Mine Registration Portal</h2>
+                                    <p class="text-white">Join India's initiative for sustainable mining practices</p>
+                                    <div class="govt-badge">
+                                        <i class="bi-shield-check"></i> Direct link to Government Regulatory Bodies
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="registration-box">
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <img src="images/logo/Ministry_of_Coal_India.svg" alt="Government of India" class="govt-logo me-3">
+                                            <div>
+                                                <h6 class="mb-0">Ministry of Coal</h6>
+                                                <small class="text-muted">Government of India</small>
+                                            </div>
+                                        </div>
+                                        <p>Register your coal mining company with Carbon Sathi to track, report, and reduce your carbon footprint in compliance with national sustainability guidelines.</p>
+                                    </div>
+                                </div>
+                                
+                                <form action="#" method="post" id="registrationForm">
+                                    <!-- Company Information -->
+                                    <h4 class="form-section-title">Company Information</h4>
+                                    <div class="row mb-4">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="companyName" class="form-label required-field">Company Name</label>
+                                            <input type="text" class="form-control" id="companyName" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="registrationNumber" class="form-label required-field">Mining License Number</label>
+                                            <input type="text" class="form-control" id="registrationNumber" required>
+                                            <small class="text-muted">As issued by the Ministry of Coal</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="companyType" class="form-label">Company Type</label>
+                                            <select class="form-select" id="companyType">
+                                                <option selected disabled>Select company type</option>
+                                                <option>Public Sector Undertaking (PSU)</option>
+                                                <option>Private Limited Company</option>
+                                                <option>Joint Venture</option>
+                                                <option>State-owned Enterprise</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="yearEstablished" class="form-label">Year Established</label>
+                                            <input type="number" class="form-control" id="yearEstablished" min="1900" max="2025">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Mine Details -->
+                                    <h4 class="form-section-title">Mine Details</h4>
+                                    <div class="row mb-4">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="mineName" class="form-label required-field">Mine Name</label>
+                                            <input type="text" class="form-control" id="mineName" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="mineType" class="form-label required-field">Mine Type</label>
+                                            <select class="form-select" id="mineType" required>
+                                                <option selected disabled>Select mine type</option>
+                                                <option>Open Cast</option>
+                                                <option>Underground</option>
+                                                <option>Mixed</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="mineLocation" class="form-label required-field">Mine Location (State)</label>
+                                            <select class="form-select" id="mineLocation" required>
+                                                <option selected disabled>Select state</option>
+                                                <option>Andhra Pradesh</option>
+                                                <option>Assam</option>
+                                                <option>Bihar</option>
+                                                <option>Chhattisgarh</option>
+                                                <option>Jharkhand</option>
+                                                <option>Madhya Pradesh</option>
+                                                <option>Maharashtra</option>
+                                                <option>Odisha</option>
+                                                <option>Telangana</option>
+                                                <option>West Bengal</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="annualProduction" class="form-label required-field">Annual Coal Production (in tonnes)</label>
+                                            <input type="number" class="form-control" id="annualProduction" required>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label for="mineAddress" class="form-label required-field">Complete Mine Address</label>
+                                            <textarea class="form-control" id="mineAddress" rows="3" required></textarea>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="pincode" class="form-label required-field">Pincode</label>
+                                            <input type="text" class="form-control" id="pincode" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="operatingHours" class="form-label">Operating Hours (per day)</label>
+                                            <input type="number" class="form-control" id="operatingHours" min="1" max="24">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Contact Information -->
+                                    <h4 class="form-section-title">Contact Information</h4>
+                                    <div class="row mb-4">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="contactPerson" class="form-label required-field">Contact Person Name</label>
+                                            <input type="text" class="form-control" id="contactPerson" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="designation" class="form-label required-field">Designation</label>
+                                            <input type="text" class="form-control" id="designation" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="email" class="form-label required-field">Official Email</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="phoneNumber" class="form-label required-field">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phoneNumber" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="alternateEmail" class="form-label">Alternate Email</label>
+                                            <input type="email" class="form-control" id="alternateEmail">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="alternatePhone" class="form-label">Alternate Phone Number</label>
+                                            <input type="tel" class="form-control" id="alternatePhone">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Environmental Information -->
+                                    <h4 class="form-section-title">Environmental Information</h4>
+                                    <div class="row mb-4">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="currentEmissions" class="form-label">Current Annual CO2 Emissions (if known, in tonnes)</label>
+                                            <input type="number" class="form-control" id="currentEmissions">
+                                            <small class="text-muted">Approximate value is acceptable</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="energyConsumption" class="form-label">Annual Energy Consumption (in kWh)</label>
+                                            <input type="number" class="form-control" id="energyConsumption">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Existing Environmental Certifications</label>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="iso14001">
+                                                <label class="form-check-label" for="iso14001">ISO 14001</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="iso50001">
+                                                <label class="form-check-label" for="iso50001">ISO 50001</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="greenMining">
+                                                <label class="form-check-label" for="greenMining">Green Mining Initiative</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="otherCert">
+                                                <label class="form-check-label" for="otherCert">Other</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="sustainabilityGoals" class="form-label">Current Sustainability Goals</label>
+                                            <textarea class="form-control" id="sustainabilityGoals" rows="4"></textarea>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Document Upload -->
+                                    <h4 class="form-section-title">Document Upload</h4>
+                                    <div class="row mb-4">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="miningLicense" class="form-label required-field">Mining License Document</label>
+                                            <div class="file-upload-container">
+                                                <i class="bi-cloud-upload fs-3 text-muted"></i>
+                                                <p class="mb-1">Click to upload or drag and drop</p>
+                                                <p class="small text-muted mb-0">PDF, JPG or PNG (Max 5MB)</p>
+                                                <input type="file" id="miningLicense" class="d-none" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="environmentalClearance" class="form-label required-field">Environmental Clearance</label>
+                                            <div class="file-upload-container">
+                                                <i class="bi-cloud-upload fs-3 text-muted"></i>
+                                                <p class="mb-1">Click to upload or drag and drop</p>
+                                                <p class="small text-muted mb-0">PDF, JPG or PNG (Max 5MB)</p>
+                                                <input type="file" id="environmentalClearance" class="d-none" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="companyRegistration" class="form-label required-field">Company Registration Certificate</label>
+                                            <div class="file-upload-container">
+                                                <i class="bi-cloud-upload fs-3 text-muted"></i>
+                                                <p class="mb-1">Click to upload or drag and drop</p>
+                                                <p class="small text-muted mb-0">PDF, JPG or PNG (Max 5MB)</p>
+                                                <input type="file" id="companyRegistration" class="d-none" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="additionalDocuments" class="form-label">Additional Supporting Documents</label>
+                                            <div class="file-upload-container">
+                                                <i class="bi-cloud-upload fs-3 text-muted"></i>
+                                                <p class="mb-1">Click to upload or drag and drop</p>
+                                                <p class="small text-muted mb-0">PDF, JPG or PNG (Max 10MB)</p>
+                                                <input type="file" id="additionalDocuments" class="d-none" multiple>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Government Linkage -->
+                                    <h4 class="form-section-title">Government Regulatory Information</h4>
+                                    <div class="row mb-4">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="gstNumber" class="form-label required-field">GST Number</label>
+                                            <input type="text" class="form-control" id="gstNumber" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="panNumber" class="form-label required-field">PAN Number</label>
+                                            <input type="text" class="form-control" id="panNumber" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="cinNumber" class="form-label">CIN Number</label>
+                                            <input type="text" class="form-control" id="cinNumber">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="regulatoryBody" class="form-label required-field">Primary Regulatory Body</label>
+                                            <select class="form-select" id="regulatoryBody" required>
+                                                <option selected disabled>Select regulatory body</option>
+                                                <option>Coal India Limited (CIL)</option>
+                                                <option>Ministry of Coal</option>
+                                                <option>Directorate General of Mines Safety (DGMS)</option>
+                                                <option>Indian Bureau of Mines (IBM)</option>
+                                                <option>State Mining Department</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Terms and Conditions -->
+                                    <div class="row mb-4">
+                                        <div class="col-12">
+                                            <div class="terms-checkbox">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="termsConditions" required>
+                                                    <label class="form-check-label" for="termsConditions">
+                                                        I agree to the <a href="#" class="text-primary">Terms and Conditions</a> and <a href="#" class="text-primary">Privacy Policy</a> of Carbon Sathi
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="form-check mt-2">
+                                                <input class="form-check-input" type="checkbox" id="dataSharing" required>
+                                                <label class="form-check-label" for="dataSharing">
+                                                    I authorize Carbon Sathi to share relevant carbon emission data with appropriate government regulatory bodies
+                                                </label>
+                                            </div>
+                                            <div class="form-check mt-2">
+                                                <input class="form-check-input" type="checkbox" id="dataAccuracy" required>
+                                                <label class="form-check-label" for="dataAccuracy">
+                                                    I confirm that all information provided is accurate and complete to the best of my knowledge
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Verification Notice -->
+                                    <div class="verification-notice mb-4">
+                                        <p class="mb-1"><strong>Verification Process</strong></p>
+                                        <p class="mb-0">Your registration will be reviewed by Carbon Sathi team and verified with relevant government bodies within 5-7 working days. You will receive a confirmation email upon successful verification.</p>
+                                    </div>
+                                    
+                                    <!-- Submit Button -->
+                                    <div class="text-center">
+                                        <button type="submit" class="btn btn-register">Complete Registration</button>
+                                        <p class="mt-3 text-muted">Already registered? <a href="sign-in.html" class="text-primary">Sign in</a></p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-10 me-auto mb-4">
+                        <h4 class="text-white mb-3"><a href="index.html">Carbon</a> Sathi</h4>
+                        <p class="copyright-text text-muted mt-lg-5 mb-4 mb-lg-0">Copyright © 2024 <strong>Carbon Sathi</strong></p>
+                        <br>
+                    </div>
+
+                    <div class="col-lg-5 col-8">
+                        <h5 class="text-white mb-3">Sitemap</h5>
+
+                        <ul class="footer-menu d-flex flex-wrap">
+                            <li class="footer-menu-item"><a href="index.html" class="footer-menu-link">Home</a></li>
+                            <li class="footer-menu-item"><a href="about.html" class="footer-menu-link">About</a></li>
+                            <li class="footer-menu-item"><a href="products.html" class="footer-menu-link">Services</a></li>
+                            <li class="footer-menu-item"><a href="faq.html" class="footer-menu-link">Statistics</a></li>
+                            <li class="footer-menu-item"><a href="contact.html" class="footer-menu-link">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-4">
+                        <h5 class="text-white mb-3">Social</h5>
+
+                        <ul class="social-icon">
+                            <li><a href="#" class="social-icon-link bi-youtube"></a></li>
+                            <li><a href="#" class="social-icon-link bi-whatsapp"></a></li>
+                            <li><a href="#" class="social-icon-link bi-instagram"></a></li>
+                            <li><a href="#" class="social-icon-link bi-skype"></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="js/jquery.min.js"></script>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script src="js/Headroom.js"></script>
+        <script src="js/jQuery.headroom.js"></script>
+        <script src="js/slick.min.js"></script>
+        <script src="js/custom.js"></script>
+        
+        <script>
+            $(document).ready(function() {
+                // File upload interaction
+                $(".file-upload-container").click(function() {
+                    $(this).find('input[type="file"]').click();
+                });
+                
+                $('input[type="file"]').change(function() {
+                    const fileName = $(this).val().split('\\').pop();
+                    if (fileName) {
+                        const container = $(this).closest('.file-upload-container');
+                        container.find('p:first').text(fileName);
+                        container.find('i').removeClass('bi-cloud-upload').addClass('bi-file-earmark-check');
+                        container.css('border-color', '#099aac');
+                    }
+                });
+                
+                // Form validation
+                $("#registrationForm").submit(function(e) {
+                    e.preventDefault();
+                    // Form validation logic would go here
+                    
+                    // Show success message (in a real application, you'd submit the form to the server)
+                    alert("Registration submitted successfully! Your application will be reviewed shortly.");
+                    // Redirect to home or confirmation page
+                    // window.location.href = "registration-confirmation.html";
+                });
+            });
+        </script>
+    </body>
+</html>

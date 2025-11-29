@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="description" content="Carbon Sathi - Sign in to your coal mining company account for carbon footprint tracking">
+        <meta name="author" content="Carbon Sathi">
+
+        <title>Carbon Sathi - Sign In</title>
+
+        <!-- CSS FILES -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/bootstrap-icons.css" rel="stylesheet">
+        <link rel="stylesheet" href="css/slick.css"/>
+        <link href="css/tooplate-little-fashion.css" rel="stylesheet">
+
+        <style>
+            .signin-section {
+                padding: 80px 0;
+                background-color: #f8f9fa;
+            }
+            
+            .form-label {
+                font-weight: 500;
+            }
+            
+            .form-control:focus {
+                border-color: #099aac;
+                box-shadow: 0 0 0 0.25rem rgba(9, 154, 172, 0.25);
+            }
+            
+            .signin-box {
+                background-color: #ffffff;
+                border-radius: 10px;
+                padding: 40px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .form-section-title {
+                border-bottom: 1px solid #dee2e6;
+                padding-bottom: 15px;
+                margin-bottom: 30px;
+                color: #099aac;
+            }
+            
+            .signin-header {
+                background-image: url('images/slideshow/1.jpg');
+                background-size: cover;
+                background-position: center;
+                height: 250px;
+                position: relative;
+                border-radius: 10px 10px 0 0;
+                margin-bottom: 20px;
+            }
+            
+            .signin-header-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                border-radius: 10px 10px 0 0;
+            }
+            
+            .govt-logo {
+                max-width: 80px;
+                margin-bottom: 15px;
+            }
+            
+            .govt-badge {
+                background-color: rgba(255, 255, 255, 0.9);
+                color: #333;
+                padding: 8px 15px;
+                border-radius: 5px;
+                font-size: 14px;
+                display: inline-flex;
+                align-items: center;
+                margin-top: 15px;
+            }
+            
+            .govt-badge i {
+                margin-right: 8px;
+                color: #099aac;
+            }
+            
+            .required-field::after {
+                content: "*";
+                color: #dc3545;
+                margin-left: 4px;
+            }
+            
+            .btn-signin {
+                background-color: #099aac;
+                color: white;
+                padding: 12px 25px;
+                border: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+            
+            .btn-signin:hover {
+                background-color: #077a89;
+                transform: translateY(-2px);
+            }
+            
+            .forgot-password {
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    
+    <body>
+
+        <section class="preloader">
+            <div class="spinner">
+                <span class="sk-inner-circle"></span>
+            </div>
+        </section>
+    
+        <main>
+            <!-- NAVBAR -->
+            <nav class="navbar navbar-expand-lg">
+                <div class="container">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <a class="navbar-brand" href="index.html">
+                        <strong><span>Carbon</span> Sathi</strong>
+                    </a>
+
+                    <div class="d-lg-none">
+                        <a href="sign-in.html" class="bi-person custom-icon me-3"></a>
+                    </div>
+
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav mx-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Home</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="about.html">About</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="products.html">Services</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="faq.html">Statistics</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="contact.html">Contact</a>
+                            </li>
+                        </ul>
+
+                        <div class="d-none d-lg-block">
+                            <a href="sign-in.html" class="bi-person custom-icon me-3"></a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- SIGN IN SECTION -->
+            <section class="signin-section">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-6">
+                            
+                            <div class="signin-header">
+                                <div class="signin-header-overlay">
+                                    <h2 class="text-white mb-3">Coal Mine Sign In Portal</h2>
+                                    <p class="text-white">Access your Carbon Sathi account</p>
+                                    <div class="govt-badge">
+                                        <i class="bi-shield-check"></i> Secure Government-Linked Portal
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="signin-box">
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <img src="images/logo/Ministry_of_Coal_India.svg" alt="Government of India" class="govt-logo me-3">
+                                            <div>
+                                                <h6 class="mb-0">Ministry of Coal</h6>
+                                                <small class="text-muted">Government of India</small>
+                                            </div>
+                                        </div>
+                                        <p>Sign in to your Carbon Sathi account to track and manage your coal mining company's carbon footprint.</p>
+                                    </div>
+                                </div>
+                                
+                                <form action="#" method="post" id="signinForm">
+                                    <h4 class="form-section-title">Sign In</h4>
+                                    <div class="row mb-4">
+                                        <div class="col-12 mb-3">
+                                            <label for="email" class="form-label required-field">Official Email</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label for="password" class="form-label required-field">Password</label>
+                                            <input type="password" class="form-control" id="password" required>
+                                            <a href="#" class="forgot-password text-primary mt-2 d-block">Forgot Password?</a>
+                                        </div>
+                                    </div>
+                                    
+                                   <div class="text-center">
+    <button type="button" class="btn btn-signin" id="redirectBtn">Sign In</button>
+    <p class="mt-3 text-muted">Don't have an account? <a href="sign-up.html" class="text-primary">Register now</a></p>
+</div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-10 me-auto mb-4">
+                        <h4 class="text-white mb-3"><a href="index.html">Carbon</a> Sathi</h4>
+                        <p class="copyright-text text-muted mt-lg-5 mb-4 mb-lg-0">Copyright © 2024 <strong>Carbon Sathi</strong></p>
+                        <br>
+                    </div>
+
+                    <div class="col-lg-5 col-8">
+                        <h5 class="text-white mb-3">Sitemap</h5>
+
+                        <ul class="footer-menu d-flex flex-wrap">
+                            <li class="footer-menu-item"><a href="index.html" class="footer-menu-link">Home</a></li>
+                            <li class="footer-menu-item"><a href="about.html" class="footer-menu-link">About</a></li>
+                            <li class="footer-menu-item"><a href="products.html" class="footer-menu-link">Services</a></li>
+                            <li class="footer-menu-item"><a href="faq.html" class="footer-menu-link">Statistics</a></li>
+                            <li class="footer-menu-item"><a href="contact.html" class="footer-menu-link">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-4">
+                        <h5 class="text-white mb-3">Social</h5>
+
+                        <ul class="social-icon">
+                            <li><a href="#" class="social-icon-link bi-youtube"></a></li>
+                            <li><a href="#" class="social-icon-link bi-whatsapp"></a></li>
+                            <li><a href="#" class="social-icon-link bi-instagram"></a></li>
+                            <li><a href="#" class="social-icon-link bi-skype"></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="js/jquery.min.js"></script>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script src="js/Headroom.js"></script>
+        <script src="js/jQuery.headroom.js"></script>
+        <script src="js/slick.min.js"></script>
+        <script src="js/custom.js"></script>
+        
+        <script>
+    $(document).ready(function () {
+        $("#redirectBtn").click(function () {
+            // Direct redirect to localhost:5000 without any auth check
+            window.location.href = "http://127.0.0.1:5000";
+        });
+    });
+</script>
+
+    </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Credits Calculator | EcoFuture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo"><i class="fas fa-leaf"></i> CarbonSathi</div>
+            <ul>
+                <li><a href="http://127.0.0.1:5005" onclick="loadContent('index1.html'); return false;"><i class="fas fa-home"></i>BCCL Dasboard</a></li>
+                <li><a href="http://127.0.0.1:5000"><i class="fas fa-road"></i>Neutralisation Pathway</a></li>
+                <li><a href="http://127.0.0.1:5001"><i class="fas fa-dollar-sign"></i>Carbon Credit Price</a></li>
+                <li><a href="http://127.0.0.1:5002"><i class="fas fa-trophy"></i>Leaderboard</a></li>
+                <li><a href="http://127.0.0.1:5003"><i class="fas fa-exchange-alt"></i>Carbon Credit & Offset</a></li>
+                <li><a href="http://127.0.0.1:5004"><i class="fas fa-cloud"></i>Carbon Emission</a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="calculator-card">
+                <h1 class="title">Carbon Credits Calculator</h1>
+                <form action="/upload" method="post" enctype="multipart/form-data" class="calculator-form">
+                    <div class="input-group">
+                        <div class="file-input-wrapper">
+                            <i class="fas fa-file-upload"></i>
+                            <input class="input-field" type="file" id="file" name="file" required placeholder="Select a file">
+                        </div>
+                        <button type="submit" class="submit-btn">Calculate Now</button>
+                    </div>
+                </form>
+
+                {% if table %}
+                <h2 class="subtitle">Results</h2>
+                <div class="table-wrapper">
+                    {{ table|safe }}
+                </div>
+                {% endif %}
+
+                {% if plot_url %}
+                <div class="plot-card">
+                    <h2 class="subtitle">Emissions Plot</h2>
+                    <div class="plot-container">
+                        <img src="data:image/png;base64,{{ plot_url }}" alt="Emissions Plot" class="plot-image">
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

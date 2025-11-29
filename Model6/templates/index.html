@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCCL Dashboard | Coal India Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-color) 0%, #1a2530 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            padding: 0 1.5rem 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0 1rem;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar a.active {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .sidebar i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .title {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Dashboard Section Styling */
+        .dashboard-section {
+            background-color: white;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dashboard-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-section h2 {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .dashboard-section h2 i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* Metrics Grid Styling */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .metric-card:hover {
+            transform: scale(1.05);
+        }
+
+        .metric-card p {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card span {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Compliance Grid Styling */
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .compliance-item {
+            background-color: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #ddd;
+            transition: var(--transition);
+        }
+
+        .compliance-item:hover {
+            background-color: #f0f7ff;
+        }
+
+        .compliance-item p {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status i {
+            margin-right: 5px;
+        }
+
+        .approved {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: var(--accent-color);
+        }
+
+        .pending {
+            background-color: rgba(243, 156, 18, 0.15);
+            color: var(--warning-color);
+        }
+
+        .rejected {
+            background-color: rgba(231, 76, 60, 0.15);
+            color: var(--danger-color);
+        }
+
+        /* Notices Styling */
+        .notice-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .notice-item:hover {
+            background-color: #eef5fd;
+        }
+
+        /* Message Form Styling */
+        .message-form {
+            margin-bottom: 1.5rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            resize: none;
+            transition: var(--transition);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .submit-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Message List Styling */
+        .message-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .message-item:hover {
+            transform: translateX(5px);
+        }
+
+        .sent {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--secondary-color);
+            text-align: right;
+        }
+
+        .received {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* Auction List Styling */
+        .auction-item {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .auction-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .auction-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 5px;
+        }
+
+        .auction-item[data-status="active"]::before {
+            background-color: var(--accent-color);
+        }
+
+        .auction-item[data-status="pending"]::before {
+            background-color: var(--warning-color);
+        }
+
+        .auction-item[data-status="closed"]::before {
+            background-color: var(--danger-color);
+        }
+
+        .auction-item strong {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        /* Footer Styles */
+        .stats-preview {
+            text-align: center;
+            padding: 1rem;
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 240px;
+            }
+            .main-content {
+                margin-left: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 1rem 0;
+            }
+            .sidebar .logo {
+                font-size: 1.2rem;
+                padding: 0 0 1rem;
+                justify-content: center;
+            }
+            .logo span {
+                display: none;
+            }
+            .sidebar a span {
+                display: none;
+            }
+            .sidebar a {
+                justify-content: center;
+                padding: 0.8rem;
+            }
+            .sidebar a i {
+                margin-right: 0;
+            }
+            .main-content {
+                margin-left: 70px;
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .metrics-grid, .compliance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo"><i class="fas fa-leaf"></i> <span>Carbon Sathi</span></div>
+            <ul>
+                <li><a href="http://127.0.0.1:5005" class="active"><i class="fas fa-home"></i> <span>BCCL Dashboard</span></a></li>
+                <li><a href="http://127.0.0.1:5000"><i class="fas fa-road"></i> <span>Neutralisation Pathway</span></a></li>
+                <li><a href="http://127.0.0.1:5001"><i class="fas fa-dollar-sign"></i> <span>Carbon Credit Price</span></a></li>
+                <li><a href="http://127.0.0.1:5002"><i class="fas fa-trophy"></i> <span>Leaderboard</span></a></li>
+                <li><a href="http://127.0.0.1:5003"><i class="fas fa-exchange-alt"></i> <span>Carbon Credit & Offset</span></a></li>
+                <li><a href="http://127.0.0.1:5004"><i class="fas fa-cloud"></i> <span>Carbon Emission</span></a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="dashboard">
+                <h1 class="title">BCCL Dashboard</h1>
+                
+                <!-- Production Metrics Section -->
+                <div class="dashboard-section">
+                    <h2><i class="fas fa-industry"></i> Production Metrics</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <p>Daily Production</p>
+                            <span id="daily-production">Loading...</span>
+                        </div>
+                        <div class="metric-card">
+                            <p>Monthly Production</p>
+                            <span id="monthly-production">Loading...</span>
+                        </div>
+                        <div class="metric-card">
+                            <p>Yearly Production</p>
+                            <span id="yearly-production">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compliance Status Section -->
+                <div class="dashboard-section">
+                    <h2><i class="fas fa-check-circle"></i> Compliance Status</h2>
+                    <div class="compliance-grid" id="compliance-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Notices Section -->
+                <div class="dashboard-section">
+                    <h2><i class="fas fa-bell"></i> Government Notices</h2>
+                    <div id="notice-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Communication Channel Section -->
+                <div class="dashboard-section">
+                    <h2><i class="fas fa-envelope"></i> Communication Channel</h2>
+                    <div class="message-form">
+                        <textarea id="message-text" placeholder="Send a message to the government..." rows="4"></textarea>
+                        <button class="submit-btn" onclick="sendMessage()">Send Message</button>
+                    </div>
+                    <div id="message-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Auctions Section -->
+                <div class="dashboard-section">
+                    <h2><i class="fas fa-gavel"></i> Auctions</h2>
+                    <div id="auction-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="stats-preview">Powered by Advanced AI Analytics - Team ZeroPoint8</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5005';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Fetch Production Metrics
+            fetch(`${API_BASE_URL}/api/production/BCCL`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('daily-production').innerText = `${data.daily.toLocaleString()} tonnes`;
+                    document.getElementById('monthly-production').innerText = `${data.monthly.toLocaleString()} tonnes`;
+                    document.getElementById('yearly-production').innerText = `${data.yearly.toLocaleString()} tonnes`;
+                })
+                .catch(error => {
+                    console.error('Error fetching production:', error);
+                    document.getElementById('daily-production').innerText = 'Error';
+                    document.getElementById('monthly-production').innerText = 'Error';
+                    document.getElementById('yearly-production').innerText = 'Error';
+                });
+
+            // Fetch Compliance Status
+            fetch(`${API_BASE_URL}/api/compliance/BCCL`)
+                .then(response => response.json())
+                .then(data => {
+                    const complianceGrid = document.getElementById('compliance-grid');
+                    complianceGrid.innerHTML = '';
+                    for (const [key, value] of Object.entries(data)) {
+                        const item = document.createElement('div');
+                        item.className = 'compliance-item';
+                        const icon = value === 'approved' ? 'check' : value === 'pending' ? 'hourglass-half' : 'exclamation-triangle';
+                        item.innerHTML = `
+                            <p>${key.replace('_', ' ').toUpperCase()}</p>
+                            <span class="status ${value}"><i class="fas fa-${icon}"></i> ${value}</span>
+                        `;
+                        complianceGrid.appendChild(item);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching compliance:', error);
+                    document.getElementById('compliance-grid').innerHTML = '<p>Error loading compliance data</p>';
+                });
+
+            // Fetch Notices
+            fetch(`${API_BASE_URL}/api/notices`)
+                .then(response => response.json())
+                .then(data => {
+                    const noticeList = document.getElementById('notice-list');
+                    noticeList.innerHTML = '';
+                    data.forEach(notice => {
+                        const p = document.createElement('p');
+                        p.className = 'notice-item';
+                        p.innerText = `${notice.date}: ${notice.text}`;
+                        noticeList.appendChild(p);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching notices:', error);
+                    document.getElementById('notice-list').innerHTML = '<p>Error loading notices</p>';
+                });
+
+            // Fetch Messages
+            fetch(`${API_BASE_URL}/api/messages/BCCL`)
+                .then(response => response.json())
+                .then(data => {
+                    const messageList = document.getElementById('message-list');
+                    messageList.innerHTML = '';
+                    data.forEach(message => {
+                        const p = document.createElement('p');
+                        p.className = `message-item ${message.sender === 'BCCL' ? 'sent' : 'received'}`;
+                        p.innerText = `${message.date}: ${message.text} (${message.sender})`;
+                        messageList.appendChild(p);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching messages:', error);
+                    document.getElementById('message-list').innerHTML = '<p>Error loading messages</p>';
+                });
+
+            // Fetch Auctions with polling
+            function updateAuctions() {
+                fetch(`${API_BASE_URL}/api/auctions`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const auctionList = document.getElementById('auction-list');
+                        auctionList.innerHTML = '';
+                        data.forEach(auction => {
+                            const p = document.createElement('p');
+                            p.className = 'auction-item';
+                            p.setAttribute('data-status', auction.status); // For CSS badge
+                            p.innerHTML = `
+                                <strong>${auction.name}</strong><br>
+                                Reserve: ₹${auction.reserve.toLocaleString()}<br>
+                                Created: ${auction.created}<br>
+                                Status: ${auction.status}
+                            `;
+                            auctionList.appendChild(p);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error fetching auctions:', error);
+                        document.getElementById('auction-list').innerHTML = '<p>Error loading auctions</p>';
+                    });
+            }
+
+            // Initial fetch and polling
+            updateAuctions();
+            setInterval(updateAuctions, 5000); // Poll every 5 seconds
+        });
+
+        // Send Message to Government
+        function sendMessage() {
+            const messageText = document.getElementById('message-text').value.trim();
+            if (messageText) {
+                fetch(`${API_BASE_URL}/api/send-message`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ company: 'BCCL', text: messageText })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        const messageList = document.getElementById('message-list');
+                        const p = document.createElement('p');
+                        p.className = 'message-item sent';
+                        p.innerText = `${data.message.date}: ${data.message.text} (BCCL)`;
+                        messageList.insertBefore(p, messageList.firstChild);
+                        document.getElementById('message-text').value = '';
+                        alert('Message sent successfully');
+                    })
+                    .catch(error => {
+                        console.error('Error sending message:', error);
+                        alert('Failed to send message');
+                    });
+            } else {
+                alert('Please enter a message');
+            }
+        }
+    </script>
+</body>
+</html>
